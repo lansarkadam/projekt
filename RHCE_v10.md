@@ -83,3 +83,26 @@ student@workstation:~/ansible$
 
 `ansible-playbook repo.yml`
 
+## Create directory roles an download roles
+`mkdir roles`
+`cd roles`
+`vim requirements.yml`
+
+```
+---
+- src: https://github.com/9brandon2/ansible-role-haproxy/archive/4.2.3.tar.gz
+  name: haproxy
+
+- src: https://github.com/Shibil-Basith/nginx-role/archive/main.tar.gz
+  name: nginx
+```
+- uruchomienie
+
+`ansible-galaxy install -r requirements.yml -p .`
+
+## Create offline role named apache under roles directory
+
+`cd roles`
+`ansible-galaxy init apache`
+
+
