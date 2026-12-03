@@ -85,7 +85,9 @@ student@workstation:~/ansible$
 
 ## Create directory roles an download roles
 `mkdir roles`
+
 `cd roles`
+
 `vim requirements.yml`
 
 ```
@@ -103,6 +105,7 @@ student@workstation:~/ansible$
 ## Create offline role named apache under roles directory
 
 `cd roles`
+
 `ansible-galaxy init apache`
 
 
