@@ -109,3 +109,55 @@ student@workstation:~/ansible$
 `ansible-galaxy init apache`
 
 
+` vim roles/apache/templates/template.j2`
+```
+Wellcome to {{ ansible_fqdn }} on {{ ansible_default_ipv4.address }}
+```
+
+`vim roles/apache/tasks/main.yml`
+
+```
+---
+# tasks file for apache
+- name: Install httpd package
+  ansible.builtin.dnf:
+    name: httpd
+    state: latest
+
+- name: Start apache
+  ansible.builtin.service:
+    name: httpd
+    state: started
+    enabled: yes
+
+- name: Start servivce firewalld
+  ansible.builtin.service:
+    name: firewalld
+    state: restarted
+    enabled: yes
+
+- name: add http service in firewalld
+  ansible.builtin.firewalld:
+    service: http
+    state: enabled
+    permanent: yes
+    immediate: yes
+
+- name: copy template.j2
+  ansible.builtin.template:
+    src: template.j2
+    dest: /var/www/html/index.html
+```
+`vim apache_role.yml`
+
+```
+---
+- name: Use apache role
+  hosts: dev
+  roles:
+    - apache
+```
+
+
+
+
