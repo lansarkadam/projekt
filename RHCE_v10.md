@@ -158,6 +158,23 @@ Wellcome to {{ ansible_fqdn }} on {{ ansible_default_ipv4.address }}
     - apache
 ```
 
+## Install Ansible Content Collections
 
+- linki do collection powinny być w zadaniu na egzaminie, tu sa jakies testowe
+
+```
+mkdir mycollection
+cd mycollection
+```
+- pobranie do lokalizacji mycollection
+```
+wget https://galaxy.ansible.com/api/v3/plugin/ansible/content/published/collections/artifacts/infra-aap_utilities-4.0.0.tar.gz
+wget https://galaxy.ansible.com/api/v3/plugin/ansible/content/published/collections/artifacts/snagoor-aap_common-1.0.5.tar.gz
+```
+- installacja wskazanie -p (path) + . bedąc w lokalizacji mycollection/
+```
+ansible-galaxy collection install infra-aap_utilities-4.0.0.tar.gz -p . --force
+ansible-galaxy collection install snagoor-aap_common-1.0.5.tar.gz -p . --force
+```
 
 
